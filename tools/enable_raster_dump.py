@@ -15,6 +15,7 @@ character is saved immediately before _cell_glyph receives the same array.
 from __future__ import annotations
 
 import re
+import os
 from pathlib import Path
 
 TARGET = Path("handnote/hanzi_font.py")
@@ -26,11 +27,11 @@ PATTERN = re.compile(
 )
 
 REPLACEMENT = """            raster = rasterize_strokes(strokes, size, pressure=pressure)
-            if __import__("os").environ.get("HANDNOTE_DEBUG_CHAR") == ch:
+            if os.environ.get("HANDNOTE_DEBUG_CHAR") == ch:
                 from PIL import Image
 
                 debug_dir = Path(
-                    __import__("os").environ.get("HANDNOTE_DEBUG_DIR", "debug_rasters")
+                    os.environ.get("HANDNOTE_DEBUG_DIR", "debug_rasters")
                 )
                 debug_dir.mkdir(parents=True, exist_ok=True)
                 debug_path = debug_dir / f"U+{ord(ch):04X}_set{set_no}.png"
